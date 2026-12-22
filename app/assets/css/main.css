@@ -1,0 +1,83 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand
+ * nav: four bottom links · signature: monthly balance · states: empty, due, paid, error · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E3 S4 R4 V4 · weakest: E, increased field edge contrast */
+/* Hallmark · dropped i-lucide-sparkle · keep the wallet as the single empty state icon */
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "@fontsource-variable/noto-sans-thai";
+
+@theme {
+  --font-sans: "Noto Sans Thai Variable", sans-serif;
+}
+
+body {
+  background: var(--color-slate-50);
+}
+
+.dark body {
+  background: var(--color-slate-900);
+}
+
+:root {
+  --brand-blue: #2459c4;
+  --brand-light: #93c5fd;
+  --ui-primary: var(--brand-blue);
+  --ui-text-muted: var(--color-slate-600);
+  --ui-warning: var(--color-amber-800);
+}
+
+.dark {
+  --ui-primary: var(--brand-light);
+  --ui-text-muted: var(--color-slate-300);
+  --ui-warning: var(--color-amber-300);
+}
+
+.subscription-page :is(button:not([role]), a) {
+  min-height: 44px;
+}
+
+.subscription-page button:not([role])[aria-label] {
+  min-width: 44px;
+}
+
+html, body {
+  overflow-x: clip;
+  scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
+:where(h1, h2, h3) {
+  text-wrap: balance;
+  min-width: 0;
+  overflow-wrap: break-word;
+  color: var(--ui-text-highlighted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+  transition: none;
+}
+
+:is(button, a):active:not(:disabled) {
+  opacity: 0.85;
+}
+
+.segmented {
+  @apply grid gap-1 rounded-2xl bg-elevated p-1;
+}
+
+.segmented button {
+  @apply min-h-11 min-w-0 justify-center px-1 text-muted;
+}
+
+.segmented button[aria-pressed="true"] {
+  @apply bg-default font-semibold text-primary shadow-sm ring-1 ring-default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "share-kan",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": "^24.15.0"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "generate": "nuxt generate"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-thai": "^5",
+    "@iconify-json/lucide": "^1",
+    "@nuxt/ui": "^4",
+    "@vite-pwa/nuxt": "^1",
+    "dexie": "^4",
+    "nuxt": "^4",
+    "tailwindcss": "^4",
+    "vue": "^3",
+    "vue-router": "^5",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "fake-indexeddb": "^6",
+    "typescript": "^6",
+    "vitest": "^4",
+    "vue-tsc": "^3"
+  }
+}
