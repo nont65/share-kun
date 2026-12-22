@@ -2,6 +2,8 @@
 
 เว็บแอปภาษาไทยสำหรับคนดูแลกลุ่มที่แชร์ค่าสมาชิกรายเดือน หารค่าใช้จ่าย บันทึกว่าใครจ่ายเดือนไหน และเช็กยอดค้างได้จากมือถือ ใช้แบบออฟไลน์ได้หลังโหลดแอปครั้งแรกและเก็บข้อมูลไว้ในเบราว์เซอร์ของคุณ
 
+[เปิด Share กัน บน GitHub Pages](https://nont65.github.io/share-kun/)
+
 ## ภาพหน้าจอมือถือ
 
 ภาพจากข้อมูลตัวอย่าง แสดง **Light Mode ทางซ้าย** และ **Dark Mode ทางขวา**
@@ -215,18 +217,18 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory .output/public
 
 ### ทดสอบ path สำหรับ GitHub Pages ในเครื่อง
 
-ค่าเริ่มต้นของ base URL คือ `/` หากใช้ project site ให้แทน `share-kan` ทั้งสองตำแหน่งด้วยชื่อ repository และคงเครื่องหมาย `/` หน้าและท้าย base URL ไว้
+ค่าเริ่มต้นของ base URL คือ `/` เมื่อ push ไปที่ `main` หรือเรียก [workflow](.github/workflows/pages.yml) จาก `main` ระบบจะตรวจ TypeScript รันชุดทดสอบ และสร้างเว็บที่ใช้ชื่อ repository เป็น base URL ก่อนเผยแพร่เฉพาะ `.output/public` ตัวอย่างด้านล่างใช้ path ของ repo นี้
 
 ```sh
-NUXT_APP_BASE_URL=/share-kan/ pnpm generate
+NUXT_APP_BASE_URL=/share-kun/ pnpm generate
 preview=$(mktemp -d)
-cp -R .output/public "$preview/share-kan"
+cp -R .output/public "$preview/share-kun"
 python3 -m http.server 8081 --bind 127.0.0.1 --directory "$preview"
 ```
 
-เปิด [ตัวอย่างที่ใช้ path ของโปรเจกต์](http://127.0.0.1:8081/share-kan/) โดยปรับชื่อใน URL ให้ตรงกับที่ตั้งไว้ ลองโหลดซ้ำทั้ง 4 หน้าหลักซึ่งมีไฟล์ `index.html` ของตัวเอง
+เปิด [ตัวอย่างที่ใช้ path ของโปรเจกต์](http://127.0.0.1:8081/share-kun/) โดยปรับชื่อใน URL ให้ตรงกับที่ตั้งไว้ ลองโหลดซ้ำทั้ง 4 หน้าหลักซึ่งมีไฟล์ `index.html` ของตัวเอง
 
-หน้า `/subscriptions/:id` ใช้ UUID ของรายการในเครื่อง ให้ลองโหลดซ้ำเมื่อ Service Worker ทำงานแล้ว การเปิดลิงก์โดยตรงครั้งแรกต้องอาศัยโฮสต์ที่ใช้ `404.html` ที่สร้างไว้เป็น fallback ซึ่ง Python HTTP server ตามคำสั่งข้างต้นไม่รองรับ ยังไม่ได้ทดสอบบน GitHub Pages จริง
+หน้า `/subscriptions/:id` ใช้ UUID ของรายการในเครื่อง ให้ลองโหลดซ้ำเมื่อ Service Worker ทำงานแล้ว การเปิดลิงก์โดยตรงครั้งแรกต้องอาศัยโฮสต์ที่ใช้ `404.html` ที่สร้างไว้เป็น fallback ซึ่ง Python HTTP server ตามคำสั่งข้างต้นไม่รองรับ
 
 ### ขั้นตอนตรวจรับในเครื่อง (M05)
 
